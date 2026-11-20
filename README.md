@@ -31,4 +31,4 @@ await flip.track("checkout-flow", "purchase", { value: 49.99 });
 
 The SDK uses an authenticated keepalive fetch with a 16 KiB request limit. Delivery is best effort, including at unload, and errors reject its promise. It has no batching or published npm package. Browser assignment caching is in memory.
 
-See the [dated product review](docs/quality/product-review-20261120.md) for tested behaviour, explicit statistical policy and outstanding integration limits. No live experiment or production release was used to verify this patch.
+See the [dependency review](docs/quality/dependency-review-20261120.md) for the remaining Prisma/deepmerge migration. See the [dated product review](docs/quality/product-review-20261120.md) for tested behaviour, explicit statistical policy and outstanding integration limits. No live experiment or production release was used to verify this patch.
