@@ -1,58 +1,34 @@
 # Flip
 
-Feature flag and A/B testing service with real statistical significance.
+A feature-flag and A/B experiment prototype with a read-only sample workspace, tenant-scoped APIs and a browser SDK. Public figures are illustrative local data, not live experiment results.
 
-<img src="screenshot.png" alt="Flip experiment results dashboard" width="700" />
+## What works in this source
 
-## What it does
+- Weighted deterministic MurmurHash3 variant assignment and a one-year visitor cookie.
+- Bearer-authenticated data-plane decisions, flags and goal tracking. A conversion needs a prior owned exposure.
+- Unique-visitor outcomes, goal filtering and conflicting-assignment exclusion.
+- Exploratory two-sided z-tests with explicit operational count checks, Bonferroni-adjusted treatment comparisons and per-rate Wilson intervals. No automatic winner or power/sequential-testing guarantee.
+- A responsive sample workspace with result details, read-only flags and accurate integration examples. Public pages never read account data or show real keys.
 
-Create feature flags and run A/B experiments with a dashboard, edge API, and drop-in JS SDK. Deterministic variant assignment via MurmurHash3 means zero flicker. Results page shows conversion rates, lift, confidence intervals, and statistical significance using two-proportion z-tests.
+## Access boundaries
 
-## Built with
+Existing tenant keys identify data-plane access. Browser SDK keys never grant administration. Management routes additionally require a separately configured server-only `FLIP_MANAGEMENT_TOKEN` in the Bearer header and the tenant key in `X-Flip-Tenant-Key`. Without operator configuration, management defaults to unavailable. This is single-operator infrastructure, not multi-user account authentication. Key listing, creation and revocation remain unavailable until an owner identity model exists.
 
-- **Next.js** (App Router) + TypeScript
-- **Prisma** + PostgreSQL
-- **Zod** for input validation
-- **MurmurHash3** for deterministic variant assignment
-- **Two-proportion z-test** with Wilson confidence intervals
+No management credential belongs in browser code, a URL or browser storage. Configure actual credentials through your approved secret-management setup; this repository does not provide an account onboarding flow. Database operations require a separately confirmed target.
 
-## Features
+## Local review
 
-- Boolean feature flags with instant toggle
-- Multi-variant A/B experiments with configurable traffic splits
-- Statistical significance engine (z-test, p-values, confidence badges)
-- Sub-2KB JS SDK with `sendBeacon` for reliable tracking
-- API key management
-- Seed script with realistic demo data
+Node 24 was used for verification. Install locked dependencies with scripts disabled, then run `npm test`, `npm run lint`, `npm run type-check` and `npm run build`. Build performs local Prisma client code generation from the checked-out schema; it does not migrate or seed a database. The public sample works without database or management configuration.
 
-## Run locally
+`npm run build:sdk` produces `/public/sdk/flip.js`. Serve it from the same origin as the APIs, or use an explicitly configured reverse proxy. Arbitrary cross-origin calls need a separately configured CORS policy.
 
-```bash
-git clone https://github.com/sammii-hk/flip.git
-cd flip
-npm install
-cp .env.example .env   # set DATABASE_URL
-npx prisma migrate dev --name init
-npx tsx prisma/seed.ts  # creates demo flags + experiments with event data
-# copy the DEMO_API_KEY_ID from seed output into .env
-npm run dev
+```js
+const flip = Flip.init({ apiKey: dataPlaneKey });
+const variant = await flip.getVariant("checkout-flow");
+// Render the assigned experience; then record its configured goal.
+await flip.track("checkout-flow", "purchase", { value: 49.99 });
 ```
 
-## SDK usage
+The SDK uses an authenticated keepalive fetch with a 16 KiB request limit. Delivery is best effort, including at unload, and errors reject its promise. It has no batching or published npm package. Browser assignment caching is in memory.
 
-```html
-<script src="https://your-flip-url.vercel.app/sdk/flip.min.js"></script>
-<script>
-  const flip = Flip.init({ apiKey: "flip_live_..." });
-  const variant = await flip.getVariant("checkout-flow");
-  flip.track("purchase");
-</script>
-```
-
-## API
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/v1/decide` | POST | Get variant assignment for a flag/experiment |
-| `/api/v1/track` | POST | Record a conversion event |
-| `/api/v1/flags` | GET | Bootstrap all flags and running experiments |
+See the [dated product review](docs/quality/product-review-20261120.md) for tested behaviour, explicit statistical policy and outstanding integration limits. No live experiment or production release was used to verify this patch.

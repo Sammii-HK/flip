@@ -1,36 +1,56 @@
 import { z } from "zod";
 
 export const createFlagSchema = z.object({
-  key: z.string().min(1).regex(/^[a-z0-9-]+$/, "Lowercase alphanumeric and hyphens only"),
-  name: z.string().min(1),
-  description: z.string().optional(),
+  key: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .regex(/^[a-z0-9-]+$/, "Lowercase alphanumeric and hyphens only"),
+  name: z.string().trim().min(1).max(200),
+  description: z.string().max(1000).optional(),
 });
 
 export const createExperimentSchema = z.object({
-  key: z.string().min(1).regex(/^[a-z0-9-]+$/),
-  name: z.string().min(1),
-  description: z.string().optional(),
-  goalEvent: z.string().min(1),
+  key: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .regex(/^[a-z0-9-]+$/),
+  name: z.string().trim().min(1).max(200),
+  description: z.string().max(1000).optional(),
+  goalEvent: z.string().trim().min(1).max(200),
   variants: z
     .array(
       z.object({
-        key: z.string().min(1),
-        name: z.string().min(1),
+        key: z.string().trim().min(1).max(200),
+        name: z.string().trim().min(1).max(200),
         weight: z.number().int().min(1).max(100),
-      })
+      }),
     )
-    .min(2),
+    .min(2)
+    .max(8)
+    .refine(
+      (values) =>
+        new Set(values.map((value) => value.key)).size === values.length,
+      "Variant keys must be distinct",
+    )
+    .refine(
+      (values) => values.reduce((sum, value) => sum + value.weight, 0) === 100,
+      "Weights must total100",
+    ),
 });
 
 export const decideSchema = z.object({
-  flagKey: z.string().min(1),
-  visitorId: z.string().optional(),
+  flagKey: z.string().trim().min(1).max(200),
+  visitorId: z.string().min(1).max(200).optional(),
 });
 
 export const trackSchema = z.object({
-  experimentKey: z.string().min(1),
-  visitorId: z.string().min(1),
-  variantKey: z.string().min(1),
-  eventName: z.string().min(1),
+  experimentKey: z.string().trim().min(1).max(200),
+  visitorId: z.string().trim().min(1).max(200),
+  variantKey: z.string().trim().min(1).max(200),
+  eventName: z.string().trim().min(1).max(200),
   metadata: z.record(z.string(), z.unknown()).optional(),
 });

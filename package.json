@@ -4,10 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "npm run lint:icons && npm run test:icons && npm run build:sdk && prisma generate && next build",
     "postinstall": "prisma generate",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "npm run lint:icons && npm run test:icons && eslint src scripts tests",
+    "lint:icons": "node site-quality/lint-icons.mjs --root src",
+    "test:icons": "node --test site-quality/icons.test.mjs",
+    "test": "npm run build:sdk && node --test tests/*.test.ts tests/*.test.mjs",
+    "type-check": "tsc --noEmit",
+    "build:sdk": "node scripts/build-sdk.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.2",

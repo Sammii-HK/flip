@@ -1,70 +1,56 @@
 "use client";
-
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-
-const snippet = `<script src="https://your-flip-url.vercel.app/sdk/flip.min.js"></script>
-<script>
-  const flip = Flip.init({ apiKey: "flip_live_your_key_here" });
-
-  // Feature flags
-  const enabled = await flip.isEnabled("dark-mode");
-
-  // A/B tests — get the assigned variant
-  const variant = await flip.getVariant("checkout-flow");
-  if (variant === "variant-a") {
-    showNewCheckout();
-  }
-
-  // Track conversions
-  flip.track("purchase", { value: 49.99 });
-</script>`;
-
-const npmSnippet = `import { Flip } from "@anthropic/flip-sdk";
-
-const flip = new Flip({ apiKey: process.env.FLIP_API_KEY });
-
-// Server-side flag check
-const enabled = await flip.isEnabled("dark-mode");
-
-// A/B test assignment
-const variant = await flip.getVariant("checkout-flow", { visitorId: userId });`;
-
+const snippet = `// Serve /sdk/flip.js from the same origin, or proxy the API there.
+// Obtain a data-plane key through your operator's existing setup.
+const flip = Flip.init({ apiKey: dataPlaneKey });
+const variant = await flip.getVariant("checkout-flow");
+// Render the assigned experience, then track its configured goal:
+await flip.track("checkout-flow", "purchase", { value: 49.99 });`;
 export function SdkSnippet() {
-  const [tab, setTab] = useState<"script" | "npm">("script");
-  const [copied, setCopied] = useState(false);
-
-  function copy() {
-    navigator.clipboard.writeText(tab === "script" ? snippet : npmSnippet);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const [copied, setCopied] = useState(false),
+    [error, setError] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setCopied(true);
+      setError("");
+    } catch {
+      setError("Copy is unavailable. Select the example and copy it manually.");
+    }
   }
-
   return (
-    <div className="border border-border rounded-lg overflow-hidden">
-      <div className="flex items-center justify-between border-b border-border px-4 py-2 bg-muted/50">
-        <div className="flex gap-2">
-          <button
-            onClick={() => setTab("script")}
-            className={`text-xs px-3 py-1 rounded-full ${tab === "script" ? "bg-accent text-accent-fg" : "text-muted-fg"}`}
-          >
-            Script tag
-          </button>
-          <button
-            onClick={() => setTab("npm")}
-            className={`text-xs px-3 py-1 rounded-full ${tab === "npm" ? "bg-accent text-accent-fg" : "text-muted-fg"}`}
-          >
-            npm
-          </button>
-        </div>
-        <button onClick={copy} className="flex items-center gap-1 text-xs text-muted-fg hover:text-foreground">
-          {copied ? <Check size={12} className="text-success" /> : <Copy size={12} />}
-          {copied ? "Copied" : "Copy"}
+    <div className="surface overflow-hidden">
+      <div className="flex items-center justify-between gap-4 border-b border-border p-4">
+        <p className="text-xs text-muted-fg">Browser integration contract</p>
+        <button
+          type="button"
+          onClick={() => void copy()}
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-violet-200 hover:bg-muted"
+        >
+          {copied ? (
+            <Check size={15} aria-hidden />
+          ) : (
+            <Copy size={15} aria-hidden />
+          )}
+          {copied ? "Copied" : "Copy example"}
         </button>
       </div>
-      <pre className="p-4 text-xs overflow-x-auto font-mono leading-relaxed">
-        {tab === "script" ? snippet : npmSnippet}
+      <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed">
+        {snippet}
       </pre>
+      {error && (
+        <p role="alert" className="px-5 pb-5 text-sm text-red-300">
+          {error}
+        </p>
+      )}
+      <p className="border-t border-border p-5 text-xs leading-relaxed text-muted-fg">
+        This is a browser SDK, not a published npm package. Track names the
+        experiment explicitly. Requests use Bearer headers and bounded keepalive
+        fetch; delivery is best effort. Cross-origin use needs an explicitly
+        configured proxy/CORS policy. SDK keys are visible in a browser and
+        never grant management access.
+      </p>
     </div>
   );
 }

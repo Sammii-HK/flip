@@ -1,36 +1,28 @@
-import Link from "next/link";
-import { Flag, FlaskConical, Settings, Zap } from "lucide-react";
-
-const nav = [
-  { href: "/dashboard", label: "Overview", icon: Zap },
-  { href: "/dashboard/flags", label: "Flags", icon: Flag },
-  { href: "/dashboard/experiments", label: "Experiments", icon: FlaskConical },
-  { href: "/dashboard/settings", label: "Settings", icon: Settings },
-];
-
+import { DashboardNav } from "@/components/dashboard-nav";
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen">
-      <aside className="w-56 border-r border-border bg-background flex flex-col p-4 gap-1">
-        <Link href="/dashboard" className="text-lg font-bold text-accent mb-6 px-3">
-          flip
-        </Link>
-        {nav.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-muted-fg hover:text-foreground hover:bg-muted transition-colors"
-          >
-            <item.icon size={16} />
-            {item.label}
-          </Link>
-        ))}
-      </aside>
-      <main className="flex-1 p-8">{children}</main>
-    </div>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-4"
+      >
+        Skip to content
+      </a>
+      <DashboardNav />
+      <main id="main" className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
+        <div className="mb-9 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-violet-400/20 bg-violet-500/5 px-4 py-3 text-xs leading-relaxed text-violet-200">
+          <p>
+            Read-only sample. Figures are illustrative, with no live visitors or
+            account data.
+          </p>
+          <span className="text-muted-fg">Changes are disabled</span>
+        </div>
+        {children}
+      </main>
+    </>
   );
 }

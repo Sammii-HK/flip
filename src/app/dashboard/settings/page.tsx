@@ -1,34 +1,19 @@
-import { db } from "@/lib/db";
 import { ApiKeyManager } from "@/components/api-key-manager";
 import { SdkSnippet } from "@/components/sdk-snippet";
-
-export const dynamic = "force-dynamic";
-
-export default async function SettingsPage() {
-  const keys = await db.apiKey.findMany({
-    orderBy: { createdAt: "desc" },
-    select: {
-      id: true,
-      name: true,
-      key: true,
-      createdAt: true,
-      lastUsed: true,
-    },
-  });
-
+export default function SettingsPage() {
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-8">Settings</h1>
-
-      <section className="mb-12">
-        <h2 className="text-lg font-semibold mb-4">API Keys</h2>
-        <ApiKeyManager initialKeys={keys} />
-      </section>
-
-      <section>
-        <h2 className="text-lg font-semibold mb-4">SDK Integration</h2>
+    <>
+      <p className="eyebrow">Connect with intention</p>
+      <h1 className="hero-heading">Integration, with clear boundaries.</h1>
+      <p className="mt-5 mb-8 max-w-xl leading-relaxed text-muted-fg">
+        Explore the SDK contract and what access means. No production
+        credentials are shown or requested in this sample.
+      </p>
+      <ApiKeyManager />
+      <section className="mt-8">
+        <h2 className="mb-4 text-xl font-medium">Browser SDK</h2>
         <SdkSnippet />
       </section>
-    </div>
+    </>
   );
 }
