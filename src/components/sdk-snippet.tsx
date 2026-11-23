@@ -25,7 +25,7 @@ export function SdkSnippet() {
         <button
           type="button"
           onClick={() => void copy()}
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-violet-200 hover:bg-muted"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-accent-text hover:bg-muted"
         >
           {copied ? (
             <Check size={15} aria-hidden />
@@ -39,7 +39,7 @@ export function SdkSnippet() {
         {snippet}
       </pre>
       {error && (
-        <p role="alert" className="px-5 pb-5 text-sm text-red-300">
+        <p role="alert" className="px-5 pb-5 text-sm text-danger-fg">
           {error}
         </p>
       )}

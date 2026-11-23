@@ -15,6 +15,43 @@
   --warning-fg: #fcd34d;
   --danger-fg: #fca5a5;
   --chart-control: #71717a;
+  --surface: #111114;
+  --accent-text: #ddd6fe;
+  --link: #c4b5fd;
+  --focus: #bda1ff;
+  --glow: #8b5cf60b;
+  --callout-bg: rgb(139 92 246 / 0.05);
+  --callout-border: rgb(167 139 250 / 0.2);
+  --chart-label-bg: rgb(9 9 11 / 0.7);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #f6f6f8;
+    --foreground: #18181b;
+    --muted: #ebebef;
+    --muted-fg: #55555e;
+    --border: #d9d9df;
+    --accent: #7c3aed;
+    --accent-fg: #ffffff;
+    --success: #16a34a;
+    --warning: #eab308;
+    --danger: #dc2626;
+    --success-fg: #047857;
+    --warning-fg: #92400e;
+    --danger-fg: #b91c1c;
+    --chart-control: #71717a;
+    --surface: #ffffff;
+    --accent-text: #5b21b6;
+    --link: #6d28d9;
+    --focus: #7c3aed;
+    --glow: #8b5cf614;
+    --callout-bg: rgb(139 92 246 / 0.06);
+    --callout-border: rgb(124 58 237 / 0.28);
+    --chart-label-bg: rgb(255 255 255 / 0.85);
+    color-scheme: light;
+  }
 }
 
 @theme inline {
@@ -32,6 +69,11 @@
   --color-warning-fg: var(--warning-fg);
   --color-danger-fg: var(--danger-fg);
   --color-chart-control: var(--chart-control);
+  --color-surface: var(--surface);
+  --color-accent-text: var(--accent-text);
+  --color-callout-bg: var(--callout-bg);
+  --color-callout-border: var(--callout-border);
+  --color-chart-label-bg: var(--chart-label-bg);
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
 }
@@ -44,7 +86,7 @@ body {
 body {
   font-family: var(--font-sans);
   background:
-    radial-gradient(ellipse at top left, #8b5cf60b, transparent 45%),
+    radial-gradient(ellipse at top left, var(--glow), transparent 45%),
     var(--background);
 }
 a,
@@ -55,12 +97,12 @@ textarea {
   outline-offset: 4px;
 }
 :focus-visible {
-  outline: 2px solid #bda1ff;
+  outline: 2px solid var(--focus);
 }
 .surface {
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: #111114;
+  background: var(--surface);
 }
 .eyebrow {
   font-size: 11px;
@@ -92,7 +134,7 @@ textarea {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: #c4b5fd;
+  color: var(--link);
   font-size: 14px;
 }
 @media (prefers-reduced-motion: reduce) {

@@ -58,7 +58,7 @@ export default function DashboardPage() {
             <ArrowUpRight size={16} aria-hidden />
           </Link>
         </div>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {demoExperiments.map((experiment, index) => (
             <Link
               key={experiment.id}

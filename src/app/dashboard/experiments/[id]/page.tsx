@@ -48,8 +48,8 @@ export default async function ExperimentDetailPage({
           </div>
         ))}
       </div>
-      <section className="mt-6 rounded-xl border border-violet-400/20 bg-violet-500/5 p-5">
-        <h2 className="flex items-center gap-2 text-sm font-medium text-violet-200">
+      <section className="mt-6 rounded-xl border border-callout-border bg-callout-bg p-5">
+        <h2 className="flex items-center gap-2 text-sm font-medium text-accent-text">
           <Info size={16} aria-hidden />
           What the results say
         </h2>
@@ -196,7 +196,7 @@ export default async function ExperimentDetailPage({
                       className={`h-full rounded-full ${index === 0 ? "bg-chart-control" : "bg-accent"}`}
                       style={{ width: `${(variant.rate / max) * 100}%` }}
                     />
-                    <span className="absolute top-1/2 right-3 -translate-y-1/2 font-mono text-xs">
+                    <span className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full bg-chart-label-bg px-2 py-0.5 font-mono text-xs">
                       {(variant.rate * 100).toFixed(2)}%
                     </span>
                   </div>

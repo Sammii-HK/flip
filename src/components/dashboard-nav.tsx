@@ -35,7 +35,7 @@ export function DashboardNav() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm transition-colors ${active ? "bg-accent/15 text-violet-200" : "text-muted-fg hover:bg-muted hover:text-foreground"}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm transition-colors ${active ? "bg-accent/15 text-accent-text" : "text-muted-fg hover:bg-muted hover:text-foreground"}`}
               >
                 <item.icon size={16} aria-hidden />
                 {item.label}

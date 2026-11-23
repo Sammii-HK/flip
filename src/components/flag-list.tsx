@@ -38,7 +38,7 @@ export function FlagList() {
               aria-checked={flag.enabled}
               aria-label={`${flag.name}`}
               onClick={() => toggle(flag.key)}
-              className={`relative h-6 w-11 rounded-full transition-colors ${flag.enabled ? "bg-success" : "bg-muted"}`}
+              className={`relative h-6 w-11 rounded-full transition-colors ${flag.enabled ? "bg-success" : "bg-chart-control"}`}
             >
               <span
                 className={`absolute top-1 left-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${flag.enabled ? "translate-x-5" : ""}`}
