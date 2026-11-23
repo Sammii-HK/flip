@@ -160,7 +160,7 @@ export default async function ExperimentDetailPage({
             {stats.policy.familyAlpha} counts as a clear difference.
           </li>
           <li>
-            Wilson intervals describe each variant's conversion rate.
+            Wilson intervals describe the conversion rate of each variant.
           </li>
           <li>
             Visitors exposed to conflicting variants are excluded. Repeated
