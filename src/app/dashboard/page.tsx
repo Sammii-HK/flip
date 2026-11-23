@@ -17,21 +17,32 @@ export default function DashboardPage() {
             label: "Sample experiments",
             value: demoExperiments.length,
             icon: FlaskConical,
+            href: "/dashboard/experiments",
           },
-          { label: "Sample flags", value: demoFlags.length, icon: Flag },
+          {
+            label: "Sample flags",
+            value: demoFlags.length,
+            icon: Flag,
+            href: "/dashboard/flags",
+          },
           {
             label: "Sample visitors",
             value: stats.reduce((sum, value) => sum + value.totalExposures, 0),
             icon: Users,
+            href: "/dashboard/experiments",
           },
         ].map((item) => (
-          <div key={item.label} className="surface p-5">
+          <Link
+            key={item.label}
+            href={item.href}
+            className="surface p-5 transition-colors hover:border-accent/50"
+          >
             <item.icon size={19} aria-hidden className="mb-5 text-accent" />
             <p className="text-3xl font-semibold tabular-nums">
               {item.value.toLocaleString()}
             </p>
             <p className="mt-2 text-sm text-muted-fg">{item.label}</p>
-          </div>
+          </Link>
         ))}
       </div>
       <section className="mt-12">
@@ -39,7 +50,7 @@ export default function DashboardPage() {
           <div>
             <p className="eyebrow">Look a little closer</p>
             <h2 className="mt-2 text-2xl font-medium">
-              Two tests. Different amounts of evidence.
+              Three tests. Different amounts of evidence.
             </h2>
           </div>
           <Link href="/dashboard/experiments" className="text-link">

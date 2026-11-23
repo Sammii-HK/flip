@@ -11,6 +11,10 @@
   --success: #22c55e;
   --warning: #eab308;
   --danger: #ef4444;
+  --success-fg: #6ee7b7;
+  --warning-fg: #fcd34d;
+  --danger-fg: #fca5a5;
+  --chart-control: #71717a;
 }
 
 @theme inline {
@@ -24,6 +28,10 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --color-success-fg: var(--success-fg);
+  --color-warning-fg: var(--warning-fg);
+  --color-danger-fg: var(--danger-fg);
+  --color-chart-control: var(--chart-control);
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
 }

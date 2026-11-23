@@ -26,6 +26,38 @@ export const demoExperiments = [
     ],
   },
   {
+    id: "pricing-page",
+    key: "pricing-page",
+    name: "A clearer pricing page",
+    status: "running",
+    goalEvent: "signup",
+    description:
+      "Three layouts for the same plans: the current list, cards and a comparison table.",
+    variants: [
+      {
+        key: "control",
+        name: "Current list",
+        weight: 34,
+        exposures: 1020,
+        conversions: 82,
+      },
+      {
+        key: "variant-cards",
+        name: "Card layout",
+        weight: 33,
+        exposures: 990,
+        conversions: 97,
+      },
+      {
+        key: "variant-table",
+        name: "Comparison table",
+        weight: 33,
+        exposures: 1005,
+        conversions: 118,
+      },
+    ],
+  },
+  {
     id: "welcome-message",
     key: "welcome-message",
     name: "A warmer welcome",

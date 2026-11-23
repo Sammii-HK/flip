@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { demoExperiments, sampleStats } from "@/lib/demo";
+import { AllocationBar } from "@/components/allocation-bar";
 export function ExperimentList() {
   return (
     <div className="mt-7 grid gap-4">
@@ -30,8 +31,11 @@ export function ExperimentList() {
               {sampleStats(experiment).totalExposures.toLocaleString()} visitors
             </span>
             <span>Goal: {experiment.goalEvent}</span>
-            <span>50 / 50 allocation</span>
+            <span>
+              {experiment.variants.map((v) => v.weight).join(" / ")} allocation
+            </span>
           </div>
+          <AllocationBar variants={experiment.variants} className="mt-4" />
         </Link>
       ))}
     </div>

@@ -5,8 +5,8 @@ export default function FlagsPage() {
       <p className="eyebrow">Small switches, deliberate changes</p>
       <h1 className="hero-heading">Feature flags.</h1>
       <p className="mt-5 max-w-xl text-muted-fg leading-relaxed">
-        A read-only view of sample flags. Live switching belongs to an
-        authenticated operator, with a specific tenant and a deliberate change.
+        Turn a feature on or off without a deploy. In the sample, switches
+        reset when you reload.
       </p>
       <FlagList />
     </>

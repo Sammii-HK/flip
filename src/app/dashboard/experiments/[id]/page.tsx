@@ -26,7 +26,7 @@ export default async function ExperimentDetailPage({
             {experiment.description}
           </p>
         </div>
-        <ExperimentControls />
+        <ExperimentControls status={experiment.status} />
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {[
@@ -76,7 +76,7 @@ export default async function ExperimentDetailPage({
           tabIndex={0}
           className="overflow-x-auto"
         >
-          <table className="w-full min-w-[760px] text-sm">
+          <table className="w-full min-w-[860px] text-sm">
             <caption className="sr-only">
               Unique visitor outcomes and comparisons with the control
             </caption>
@@ -89,6 +89,7 @@ export default async function ExperimentDetailPage({
                   "Rate / 95% Wilson interval",
                   "Lift",
                   "Adjusted p-value",
+                  "Status",
                 ].map((label) => (
                   <th
                     key={label}
@@ -126,9 +127,28 @@ export default async function ExperimentDetailPage({
                     </span>
                   </td>
                   <td className="p-4 tabular-nums">
-                    {variant.lift === null
-                      ? "Baseline"
-                      : `${variant.lift > 0 ? "+" : ""}${(variant.lift * 100).toFixed(2)} pp`}
+                    {variant.lift === null ? (
+                      <span className="text-muted-fg">Baseline</span>
+                    ) : (
+                      <span
+                        className={
+                          variant.lift > 0
+                            ? "text-success-fg"
+                            : variant.lift < 0
+                              ? "text-danger-fg"
+                              : ""
+                        }
+                      >
+                        {variant.lift > 0 ? "+" : ""}
+                        {(variant.lift * 100).toFixed(2)} pp
+                        {variant.liftPercent !== null && (
+                          <span className="mt-1 block text-xs text-muted-fg">
+                            {variant.liftPercent > 0 ? "+" : ""}
+                            {variant.liftPercent.toFixed(1)}% relative
+                          </span>
+                        )}
+                      </span>
+                    )}
                   </td>
                   <td className="p-4 tabular-nums">
                     {variant.adjustedPValue === null
@@ -139,12 +159,53 @@ export default async function ExperimentDetailPage({
                         ? "Below 0.0001"
                         : variant.adjustedPValue.toFixed(4)}
                   </td>
+                  <td className="p-4">
+                    {index === 0 ? (
+                      <span className="pill text-muted-fg">Control</span>
+                    ) : variant.significant ? (
+                      <span className="pill border-success/40 text-success-fg">
+                        Clear difference
+                      </span>
+                    ) : variant.sampleReady ? (
+                      <span className="pill text-muted-fg">No clear difference</span>
+                    ) : (
+                      <span className="pill text-warning-fg">Too early</span>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </section>
+      {stats.totalExposures > 0 && (
+        <section className="surface mt-6 p-5 sm:p-6">
+          <h2 className="font-medium">Conversion rate</h2>
+          <div className="mt-5 space-y-4">
+            {stats.variants.map((variant, index) => {
+              const max = Math.max(...stats.variants.map((v) => v.rate), 0.01);
+              return (
+                <div key={variant.key} className="grid gap-2 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+                  <span className="text-sm text-muted-fg">{variant.name}</span>
+                  <div
+                    role="img"
+                    aria-label={`${variant.name}: ${(variant.rate * 100).toFixed(2)}% conversion rate`}
+                    className="relative h-7 overflow-hidden rounded-full bg-muted"
+                  >
+                    <div
+                      className={`h-full rounded-full ${index === 0 ? "bg-chart-control" : "bg-accent"}`}
+                      style={{ width: `${(variant.rate / max) * 100}%` }}
+                    />
+                    <span className="absolute top-1/2 right-3 -translate-y-1/2 font-mono text-xs">
+                      {(variant.rate * 100).toFixed(2)}%
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
       <section className="surface mt-6 p-6">
         <h2 className="font-medium">How results are calculated</h2>
         <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-fg">
