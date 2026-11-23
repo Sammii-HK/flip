@@ -7,7 +7,7 @@ export const demoExperiments = [
     status: "running",
     goalEvent: "purchase",
     description:
-      "Compare a focused checkout with the existing flow. Illustrative data, not a live test.",
+      "Compare a focused checkout with the existing flow.",
     variants: [
       {
         key: "control",
@@ -32,7 +32,7 @@ export const demoExperiments = [
     status: "draft",
     goalEvent: "signup",
     description:
-      "A second sample shows why early differences are not a decision.",
+      "An early test, still too small to compare.",
     variants: [
       {
         key: "control",

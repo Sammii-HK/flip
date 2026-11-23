@@ -20,7 +20,7 @@ export default async function ExperimentDetailPage({
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="eyebrow">Illustrative experiment</p>
+          <p className="eyebrow">Experiment</p>
           <h1 className="hero-heading">{experiment.name}</h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-fg">
             {experiment.description}
@@ -31,7 +31,7 @@ export default async function ExperimentDetailPage({
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {[
           {
-            label: "Unique sample visitors",
+            label: "Unique visitors",
             value: stats.totalExposures.toLocaleString(),
           },
           {
@@ -51,16 +51,15 @@ export default async function ExperimentDetailPage({
       <section className="mt-6 rounded-xl border border-violet-400/20 bg-violet-500/5 p-5">
         <h2 className="flex items-center gap-2 text-sm font-medium text-violet-200">
           <Info size={16} aria-hidden />
-          Exploratory evidence, no automatic winner
+          What the results say
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-fg">
           {stats.variants.slice(1).some((value) => !value.sampleReady)
-            ? "These sample groups do not pass the declared count checks. P-values are withheld."
+            ? "Too early to compare. Each group needs at least 100 visitors and 10 conversions first."
             : stats.variants.slice(1).some((value) => value.significant)
-              ? "An adjusted comparison shows a difference in this sample. It does not establish which experience should ship."
-              : "The adjusted comparisons do not show a clear difference in this sample."}{" "}
-          Repeated checking, planned duration, power and practical impact need a
-          separate decision.
+              ? "The adjusted comparison shows a clear difference from the control."
+              : "No clear difference from the control yet."}{" "}
+          Weigh the size of the change before you ship it.
         </p>
       </section>
       <section className="surface mt-8 overflow-hidden">
@@ -79,7 +78,7 @@ export default async function ExperimentDetailPage({
         >
           <table className="w-full min-w-[760px] text-sm">
             <caption className="sr-only">
-              Illustrative unique visitor outcomes and exploratory comparisons
+              Unique visitor outcomes and comparisons with the control
             </caption>
             <thead>
               <tr className="border-b border-border bg-muted/20">
@@ -135,7 +134,7 @@ export default async function ExperimentDetailPage({
                     {variant.adjustedPValue === null
                       ? index === 0
                         ? "Not compared"
-                        : "Count checks not met"
+                        : "Too early"
                       : variant.adjustedPValue < 0.0001
                         ? "Below 0.0001"
                         : variant.adjustedPValue.toFixed(4)}
@@ -147,22 +146,21 @@ export default async function ExperimentDetailPage({
         </div>
       </section>
       <section className="surface mt-6 p-6">
-        <h2 className="font-medium">Read the policy before the result.</h2>
+        <h2 className="font-medium">How results are calculated</h2>
         <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-fg">
           <li>
             Operational count checks: at least{" "}
             {stats.policy.minimumVisitorsPerVariant} exposed visitors and{" "}
             {stats.policy.minimumConversionsAndNonConversions} conversions and
-            non-conversions in both groups. This is not a power calculation.
+            non-conversions in both groups before comparing.
           </li>
           <li>
             Two-sided pooled z-tests against the control, with Bonferroni
             adjustment across treatments. An adjusted p-value below{" "}
-            {stats.policy.familyAlpha} is an exploratory difference.
+            {stats.policy.familyAlpha} counts as a clear difference.
           </li>
           <li>
-            The Wilson intervals describe individual conversion rates; they are
-            not intervals for lift or simultaneous multiple comparisons.
+            Wilson intervals describe each variant's conversion rate.
           </li>
           <li>
             Visitors exposed to conflicting variants are excluded. Repeated
@@ -170,8 +168,8 @@ export default async function ExperimentDetailPage({
             conversion count.
           </li>
           <li>
-            No sequential testing correction, sample-ratio mismatch test,
-            planned stopping rule or causal guarantee is supplied.
+            Checking results repeatedly raises the chance of a false difference,
+            so set the test length up front.
           </li>
         </ul>
       </section>

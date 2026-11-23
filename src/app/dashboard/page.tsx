@@ -20,7 +20,7 @@ export default function DashboardPage() {
           },
           { label: "Sample flags", value: demoFlags.length, icon: Flag },
           {
-            label: "Illustrative visitors",
+            label: "Sample visitors",
             value: stats.reduce((sum, value) => sum + value.totalExposures, 0),
             icon: Users,
           },
@@ -55,7 +55,7 @@ export default function DashboardPage() {
               className="surface group p-6 transition-colors hover:border-accent/50"
             >
               <div className="flex items-center justify-between gap-4">
-                <span className="pill">Illustrative {experiment.status}</span>
+                <span className="pill capitalize">{experiment.status}</span>
                 <ArrowUpRight
                   size={18}
                   aria-hidden
@@ -79,15 +79,14 @@ export default function DashboardPage() {
         </div>
       </section>
       <section className="surface mt-10 p-6 sm:p-8">
-        <p className="eyebrow">A useful boundary</p>
+        <p className="eyebrow">How to read results</p>
         <h2 className="mt-3 text-xl font-medium">
           A difference is a reason to investigate.
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-fg">
-          Flip shows unique-visitor outcomes, per-variant Wilson intervals and
-          exploratory comparisons against the control. It does not choose a
-          winner or account for repeated checking. A sample threshold is a
-          guard, not proof that a test has enough power.
+          Flip shows unique-visitor outcomes, Wilson intervals and adjusted
+          comparisons against the control. It leaves the call to you, with the
+          evidence in view.
         </p>
       </section>
     </div>

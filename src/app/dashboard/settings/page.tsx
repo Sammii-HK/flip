@@ -3,11 +3,10 @@ import { SdkSnippet } from "@/components/sdk-snippet";
 export default function SettingsPage() {
   return (
     <>
-      <p className="eyebrow">Connect with intention</p>
-      <h1 className="hero-heading">Integration, with clear boundaries.</h1>
+      <p className="eyebrow">Integration</p>
+      <h1 className="hero-heading">Add Flip to your site.</h1>
       <p className="mt-5 mb-8 max-w-xl leading-relaxed text-muted-fg">
-        Explore the SDK contract and what access means. No production
-        credentials are shown or requested in this sample.
+        Load the browser SDK, get a variant and track the goal.
       </p>
       <ApiKeyManager />
       <section className="mt-8">

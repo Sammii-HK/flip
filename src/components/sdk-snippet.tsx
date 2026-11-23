@@ -1,9 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-const snippet = `// Serve /sdk/flip.js from the same origin, or proxy the API there.
-// Obtain a data-plane key through your operator's existing setup.
-const flip = Flip.init({ apiKey: dataPlaneKey });
+const snippet = `// Load /sdk/flip.js from your Flip deployment.
+const flip = Flip.init({ apiKey: "your-key" });
 const variant = await flip.getVariant("checkout-flow");
 // Render the assigned experience, then track its configured goal:
 await flip.track("checkout-flow", "purchase", { value: 49.99 });`;
@@ -16,13 +15,13 @@ export function SdkSnippet() {
       setCopied(true);
       setError("");
     } catch {
-      setError("Copy is unavailable. Select the example and copy it manually.");
+      setError("Could not copy. Select the code and copy it instead.");
     }
   }
   return (
     <div className="surface overflow-hidden">
       <div className="flex items-center justify-between gap-4 border-b border-border p-4">
-        <p className="text-xs text-muted-fg">Browser integration contract</p>
+        <p className="text-xs text-muted-fg">Browser SDK</p>
         <button
           type="button"
           onClick={() => void copy()}
@@ -45,11 +44,9 @@ export function SdkSnippet() {
         </p>
       )}
       <p className="border-t border-border p-5 text-xs leading-relaxed text-muted-fg">
-        This is a browser SDK, not a published npm package. Track names the
-        experiment explicitly. Requests use Bearer headers and bounded keepalive
-        fetch; delivery is best effort. Cross-origin use needs an explicitly
-        configured proxy/CORS policy. SDK keys are visible in a browser and
-        never grant management access.
+        Requests send your key as a Bearer header. Serve the SDK from the same
+        origin as the API, or behind a proxy. An SDK key cannot change flags or
+        experiments.
       </p>
     </div>
   );

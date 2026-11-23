@@ -3,7 +3,7 @@ export function ExperimentControls() {
   return (
     <p className="inline-flex min-h-11 items-center gap-2 text-xs text-muted-fg">
       <LockKeyhole size={14} aria-hidden />
-      Read-only sample
+      Sample experiment
     </p>
   );
 }

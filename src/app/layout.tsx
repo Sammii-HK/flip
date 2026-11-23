@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Flip: experiment with perspective",
+  title: "Flip: feature flags and A/B experiments",
   description:
-    "A read-only sample of feature flags and exploratory A/B results, with explicit evidence and decision boundaries.",
+    "Feature flags and A/B experiments with deterministic assignment and clear results.",
 };
 export default function RootLayout({
   children,
